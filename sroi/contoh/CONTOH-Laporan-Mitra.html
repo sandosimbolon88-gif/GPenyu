@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH – Bank sampah ibu rumah tangga di 2 desa · Laporan SROI</title><style>
+:root{
+  --bg:#f6f7f5; --panel:#ffffff; --ink:#1d2421; --muted:#5d6863; --line:#dfe3e0; --soft:#eef2ef;
+  --accent:#16695a; --accent-2:#0f4f44; --accent-soft:#e3f1ec;
+  --warn:#9a5b00; --warn-soft:#fff4e0; --err:#b3261e; --err-soft:#fdecea; --info:#2f5d8a; --info-soft:#e9f1f9;
+  --neg:#b3261e; --pos:#16695a; --contoh:#7a4b00;
+  --r:10px; --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em}
+h2{font-size:1.25rem} h3{font-size:1.05rem} h4{font-size:.95rem}
+p{margin:.3em 0 .8em}
+a{color:var(--accent)}
+.muted{color:var(--muted)} .small{font-size:.85rem} .tiny{font-size:.78rem}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.05rem;letter-spacing:.2px;white-space:nowrap}
+.brand span{display:block;font-weight:400;font-size:.75rem;color:var(--muted)}
+.prog{display:flex;gap:6px;align-items:center;flex:1;min-width:220px}
+.prog select{flex:1;min-width:0;max-width:360px}
+.badge{margin-left:auto;display:flex;gap:8px;align-items:center}
+.ratio-pill{background:var(--accent);color:#fff;border-radius:999px;padding:4px 12px;font-weight:700;white-space:nowrap}
+.ratio-pill.none{background:#9aa5a0}
+.warn-pill{border-radius:999px;padding:3px 10px;font-size:.8rem;cursor:pointer;border:1px solid transparent;white-space:nowrap}
+.warn-pill.err{background:var(--err-soft);color:var(--err);border-color:#f3c4c0}
+.warn-pill.warn{background:var(--warn-soft);color:var(--warn);border-color:#f0d9b0}
+.warn-pill.ok{background:var(--accent-soft);color:var(--accent-2)}
+.saved{font-size:.75rem;color:var(--muted);white-space:nowrap}
+/* Tab bar terpisah dari header: di HP header ikut tergulung, tab tetap terlihat */
+.tabbar{position:sticky;top:var(--toph,0px);z-index:19;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+.top{box-shadow:none}
+@media (max-width:560px){
+  .top{position:static}
+  .top-in{padding:8px 12px;gap:8px}
+  .brand span{display:none}
+  .badge{margin-left:0;flex-wrap:wrap}
+  .saved{display:none}
+}
+.card,[data-oc],h3[id],.subcard{scroll-margin-top:calc(var(--stick,0px) + 12px)}
+nav.tabs{max-width:1180px;margin:0 auto;padding:0 12px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 10px;cursor:pointer;color:var(--muted);white-space:nowrap;font-size:.9rem}
+nav.tabs button.on{color:var(--accent-2);border-bottom-color:var(--accent);font-weight:600}
+nav.tabs button .n{display:inline-block;background:var(--warn-soft);color:var(--warn);border-radius:999px;font-size:.7rem;padding:0 6px;margin-left:4px}
+nav.tabs button .n.err{background:var(--err-soft);color:var(--err)}
+
+main{max-width:1180px;margin:0 auto;padding:18px 16px 80px}
+.banner{max-width:1180px;margin:10px auto 0;padding:0 16px}
+.banner > div{border-radius:var(--r);padding:8px 12px;font-size:.88rem;margin-bottom:6px}
+.b-contoh{background:#fff6e5;border:1px dashed #d9a441;color:var(--contoh)}
+.b-err{background:var(--err-soft);color:var(--err)}
+.b-info{background:var(--info-soft);color:var(--info)}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card.flat{box-shadow:none}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.span2{grid-column:span 2} .span3{grid-column:1/-1}
+@media (max-width:560px){.span2{grid-column:auto}}
+
+/* Fields */
+.f label{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;color:#38423e;margin-bottom:3px}
+.f input[type=text],.f input:not([type]),.f select,.f textarea{width:100%;border:1px solid #cdd3cf;border-radius:8px;padding:7px 9px;background:#fff}
+.f textarea{resize:vertical;min-height:38px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid #9fd1c4;border-color:var(--accent)}
+.f.bad input,.f.bad textarea{border-color:var(--err);background:var(--err-soft)}
+.f .msg{font-size:.76rem;color:var(--err);margin-top:2px;min-height:0}
+.f .hint{font-size:.76rem;color:var(--muted);margin-top:2px}
+.unit{position:relative}
+.unit input{padding-right:34px!important}
+.unit::after{content:attr(data-unit);position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85rem;pointer-events:none}
+.chk{display:flex;align-items:center;gap:8px;font-size:.9rem;cursor:pointer}
+
+.btn{border:1px solid #c5ccc8;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent-2)}
+button.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+button.btn.pri:hover{background:var(--accent-2);color:#fff}
+button.btn.sm{padding:3px 9px;font-size:.82rem}
+button.btn.del:hover{border-color:var(--err);color:var(--err)}
+button.link{background:none;border:0;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.chips button{border:1px solid #cdd3cf;background:#fff;border-radius:999px;font-size:.74rem;padding:1px 8px;cursor:pointer}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
+.chips button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)}
+
+details.menu{position:relative}
+details.menu summary{list-style:none;cursor:pointer}
+details.menu summary::-webkit-details-marker{display:none}
+details.menu .pop{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;min-width:230px;z-index:30}
+details.menu .pop button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 10px;border-radius:6px;cursor:pointer}
+details.menu .pop button:hover{background:var(--soft)}
+details.menu .pop hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+
+/* Tables */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:600;font-size:.8rem;color:#38423e}
+tr.tot td{font-weight:700;border-top:2px solid #aab5b0}
+td.neg{color:var(--neg)}
+.edit-table td{padding:4px}
+.edit-table .f label{display:none}
+.edit-table .f input,.edit-table .f select,.edit-table .f textarea{padding:5px 7px}
+
+/* Outcome cards */
+.oc{border-left:4px solid var(--accent)}
+.oc.negatif{border-left-color:var(--neg)}
+.oc.kual{border-left-color:#9aa5a0}
+.yt .f .msg{max-width:220px}
+.yt td.num{vertical-align:middle;font-size:.84rem}
+.otab td.num .tiny{white-space:normal;min-width:150px;text-align:right}
+.otab td:nth-child(3){min-width:200px}
+.otab td:nth-child(2){min-width:120px}
+.oc-h{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.oc-h .t{flex:1;min-width:0}
+.oc-h .t b{display:block}
+.oc-h .acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.oc.collapsed .oc-body{display:none}
+.sec{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.sec > h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:8px}
+.filt{display:grid;grid-template-columns:minmax(200px,250px) 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--soft)}
+.filt:last-child{border-bottom:0}
+@media (max-width:640px){.filt{grid-template-columns:1fr}}
+.live{background:var(--accent-soft);border-radius:8px;padding:8px 10px;font-size:.85rem;margin-top:10px}
+.live.negatif{background:var(--err-soft)}
+.live .flow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.live .flow span.a{color:var(--muted)}
+.ocw{margin-top:8px}
+
+/* Results */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.kpi .l{font-size:.78rem;color:var(--muted)}
+.kpi .v{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi.big{background:var(--accent);color:#fff;border-color:var(--accent)}
+.kpi.big .l{color:#d3ece5}
+.kpi.big .v{font-size:1.9rem}
+.bars .b{display:grid;grid-template-columns:minmax(120px,32%) 1fr 92px;gap:8px;align-items:center;font-size:.84rem;margin:5px 0}
+.bars .track{background:var(--soft);border-radius:4px;height:14px;position:relative;overflow:hidden}
+.bars .fill{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bars .fill.neg{background:var(--neg)}
+.tor .b{grid-template-columns:minmax(140px,28%) 1fr 150px}
+.tor .track{height:16px;background:transparent;border-left:0}
+.tor .base{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.tor .one{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2px dashed var(--err)}
+.tor .rng{position:absolute;top:2px;bottom:2px;background:#9fd1c4;border-radius:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wl{list-style:none;padding:0;margin:0}
+.wl li{padding:6px 10px;border-radius:8px;margin-bottom:5px;font-size:.86rem;display:flex;gap:8px;align-items:flex-start}
+.wl li.err{background:var(--err-soft);color:var(--err)}
+.wl li.warn{background:var(--warn-soft);color:#6f4300}
+.wl li.info{background:var(--info-soft);color:var(--info)}
+.wl li .go{margin-left:auto;flex:none}
+.formula{background:#fbfcfb;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.86rem}
+.formula code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.84rem}
+.scen{display:grid;grid-template-columns:minmax(150px,220px) 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:.88rem}
+.scen input[type=range]{width:100%;accent-color:var(--accent)}
+
+/* ToC diagram */
+.toc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;position:relative}
+@media (max-width:900px){.toc{grid-template-columns:1fr;gap:10px}}
+.toc .col h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.5px;color:#fff;background:var(--accent);padding:5px 6px;border-radius:6px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.toc .col h4 small{display:block;font-size:.66rem;font-weight:400;text-transform:none;letter-spacing:0;opacity:.85}
+.toc .col:nth-child(4) h4,.toc .col:nth-child(5) h4{background:var(--accent-2)}
+.toc .col:nth-child(6) h4{background:#0a3a32}
+.toc-sdg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:.84rem}
+.sdgb{display:inline-block;background:var(--accent-soft);color:var(--accent-2);border:1px solid #b9dccf;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:600;white-space:normal;max-width:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sdgb.utama{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* Panel panduan "?" */
+.q{border:1px solid #9fb3ab;background:#fff;color:var(--accent-2);width:19px;height:19px;border-radius:50%;font-size:.72rem;font-weight:700;line-height:17px;padding:0;cursor:pointer;flex:none;text-align:center}
+.q:hover,.q[aria-expanded="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+th .q{margin-left:3px;vertical-align:1px}
+.edit-table thead th{white-space:nowrap}
+.hpop{position:absolute;z-index:60;width:min(380px,calc(100vw - 16px));max-height:70vh;overflow:auto;background:#fff;border:1px solid #c9d3cf;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:12px 14px;font-size:.86rem;line-height:1.45;color:var(--ink)}
+.hpop.sheet{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:65vh;border-radius:14px 14px 0 0}
+.hpop-h{display:flex;gap:8px;align-items:flex-start;margin-bottom:4px}
+.hpop-h b{flex:1;font-size:.95rem}
+.hpop-x{border:0;background:var(--soft);border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:1rem;line-height:1;flex:none}
+.hpop h5{font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:10px 0 3px}
+.hpop p{margin:.2em 0}
+.hpop ul{margin:0;padding-left:1.1em}
+.hpop li{margin:2px 0}
+.hpop-ex{background:#fbfaee;border-left:3px solid #e2dca5;border-radius:0 6px 6px 0;padding:5px 9px}
+.hpop code{background:var(--soft);padding:0 4px;border-radius:4px;font-size:.82rem}
+/* Geser untuk mengubah urutan */
+.grip{border:0;background:none;cursor:grab;color:#8a9691;font-size:1.05rem;line-height:1;padding:4px 3px;touch-action:none;border-radius:5px}
+.grip:hover,.grip:focus-visible{color:var(--accent-2);background:var(--soft)}
+.dragging{opacity:.55;outline:2px dashed var(--accent);outline-offset:2px;background:var(--accent-soft)!important}
+body.is-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+body.is-dragging .grip{cursor:grabbing}
+.sorting .oc-body,.sorting .live,.sorting .ocw,.sorting .subcard .grid{display:none}
+.sorting > [data-item]{margin-bottom:6px}
+.toc .it{display:flex;gap:4px;align-items:flex-start}
+.toc .it .grip{padding:0 2px;font-size:.9rem}
+.toc .it span{flex:1;min-width:0;overflow-wrap:anywhere}
+.toc .col[data-sort]{min-height:60px;border-radius:6px}
+body.is-dragging .toc .col[data-sort]{background:var(--soft)}
+td.gripcell{width:26px;padding-left:2px;padding-right:0;vertical-align:middle}
+
+details.secopt > summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+details.secopt > summary::-webkit-details-marker{display:none}
+details.secopt > summary h4{margin:0}
+details.secopt > summary::before{content:"▸";color:var(--muted)}
+details.secopt[open] > summary::before{content:"▾"}
+/* Theory of Change: kotak, panah, editor, panduan */
+.toc-wrap{position:relative}
+.toc-arrows{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+.toc-arrows path{fill:none;stroke:#a9bdb5;stroke-width:1.5}
+.toc-arrows path.hl{stroke:var(--accent);stroke-width:2.6}
+.toc-wrap .toc .col{z-index:1}
+.toc .it{position:relative;z-index:1;flex-wrap:wrap}
+.toc .it.hl{outline:2px solid var(--accent);outline-offset:1px}
+.toc .it.card-node{border-color:#9fd1c4;background:#f3faf7}
+.toc .it-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.it-ed{border:0;background:none;cursor:pointer;color:var(--muted);padding:0 2px;font-size:.85rem;line-height:1}
+.it-ed:hover{color:var(--accent-2)}
+.it-ind{flex-basis:100%;font-size:.72rem;color:var(--info);margin-top:2px}
+.it-to{flex-basis:100%;font-size:.72rem;color:var(--muted);margin-top:2px}
+.has-arrows .it-to{display:none}
+.has-arrows .toc .col:not(:last-child)::after{display:none}
+.tm{display:inline-block;font-size:.66rem;border-radius:999px;padding:0 6px;background:var(--soft);color:var(--muted);white-space:nowrap;vertical-align:1px}
+.tm-ok{background:var(--accent-soft);color:var(--accent-2)} .tm-neg{background:var(--err-soft);color:var(--err)} .tm-warn{background:var(--warn-soft);color:var(--warn)}
+.tocadd{width:100%;border:1px dashed #b9c4bf;background:none;border-radius:6px;padding:4px;color:var(--muted);cursor:pointer;font-size:.8rem;margin-top:2px}
+.tocadd:hover{border-color:var(--accent);color:var(--accent-2)}
+.to-list{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:#fcfdfc}
+.to-list .chk{font-size:.84rem;margin:3px 0;align-items:flex-start}
+.tocpop textarea,.tocpop input[type=text]{width:100%;border:1px solid #cdd3cf;border-radius:8px;padding:6px 8px}
+.tocpop .f label{display:flex;gap:6px;align-items:center;font-size:.8rem;font-weight:600;margin-bottom:3px}
+.wiz{border:2px solid var(--accent)}
+.wiz-bar{height:6px;background:var(--soft);border-radius:4px;margin:8px 0 10px;overflow:hidden}
+.wiz-bar span{display:block;height:100%;background:var(--accent)}
+.wiz-ta{width:100%;border:1px solid #cdd3cf;border-radius:8px;padding:7px 9px}
+.wl-link{border-bottom:1px solid var(--soft);padding:6px 0}
+@media print{ .toc-arrows{display:none} .it-to{display:block!important} }
+/* Ikhtisar, tahap, status */
+.hero{background:linear-gradient(180deg,#f3f9f6,#fff)}
+.stage{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.stage-u{background:var(--warn-soft);color:var(--warn)} .stage-e{background:var(--accent-soft);color:var(--accent-2)}
+.story{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.story{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.story{grid-template-columns:1fr}}
+.st-col{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:.86rem}
+.st-col h4{font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:4px}
+.st-col ul{margin:0;padding-left:1.05em} .st-col li{margin:2px 0} .st-col .big{font-size:1.5rem;font-weight:700;margin:0;color:var(--accent-2)}
+.st-col .neg{color:var(--neg)}
+.st-col .sdgb{white-space:normal;max-width:100%;margin:0 0 4px}
+.stb{display:inline-block;border-radius:999px;padding:0 7px;font-size:.7rem;font-weight:600;border:1px solid;vertical-align:1px;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.stb-potensi{color:#6b6b6b;border-color:#c9c9c9;background:#f4f4f4}
+.stb-proyeksi{color:var(--warn);border-color:#f0d9b0;background:var(--warn-soft)}
+.stb-terukur{color:var(--info);border-color:#c8daec;background:var(--info-soft)}
+.stb-terverifikasi{color:var(--accent-2);border-color:#b9dccf;background:var(--accent-soft)}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.step{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);border-left:4px solid #9aa5a0;border-radius:8px;background:#fff;padding:8px 10px;cursor:pointer}
+.step:hover{border-color:var(--accent)} .step-n{font-weight:600} .step-s{font-size:.78rem;color:var(--muted)}
+.step.st-ok{border-left-color:var(--accent)} .step.st-warn{border-left-color:#e0a63a} .step.st-err{border-left-color:var(--err)} .step.st-todo{border-left-color:#c5ccc8}
+.tabpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px}
+nav.tabs button.tab-set{margin-left:auto}
+.wf .b{grid-template-columns:minmax(150px,38%) 1fr 92px}
+.wf .fill.wf-tot{background:var(--accent)} .wf .fill.wf-neg{background:#e6a19c} .wf .fill.wf-pos{background:#9fd1c4}
+
+/* How-to boxes & examples */
+details.howto{background:var(--info-soft);border:1px solid #c8daec;border-radius:var(--r);padding:0;margin-bottom:14px}
+details.howto > summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--info);list-style:none;display:flex;gap:8px;align-items:center}
+details.howto > summary::-webkit-details-marker{display:none}
+details.howto > summary::before{content:"▸";transition:transform .15s}
+details.howto[open] > summary::before{transform:rotate(90deg)}
+details.howto > summary .tiny{font-weight:400;color:var(--muted);margin-left:auto}
+@media (max-width:560px){details.howto > summary .tiny{display:none}}
+.howto-b{padding:0 16px 12px;font-size:.88rem;color:#24384d}
+.howto-b ol,.howto-b ul{margin:.3em 0 .6em 1.2em;padding:0}
+.howto-b li{margin-bottom:3px}
+.howto-b h4{font-size:.85rem;margin:.8em 0 .3em;color:var(--info)}
+.howto-b table{background:#fff;font-size:.82rem;margin:4px 0 8px}
+.exbox{background:#fff;border:1px dashed #b8cbe0;border-radius:8px;padding:7px 10px;margin:6px 0}
+.exbox .good{color:var(--accent-2)} .exbox .bad{color:var(--err)}
+.subcard{border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:10px;background:#fcfdfc}
+.subcard-h{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.subcard-h b{flex:1}
+.csv-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 10px}
+@media (max-width:820px){.csv-levels{grid-template-columns:1fr}}
+.csv-levels > div{background:#fff;border:1px solid #c8daec;border-radius:8px;padding:8px 10px;font-size:.82rem}
+.toc .col{position:relative}
+.toc .col:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:2px;color:var(--muted);font-weight:700}
+@media (max-width:900px){.toc .col:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-16px}}
+.toc .it{background:#fff;border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:.82rem;margin-bottom:5px}
+.toc-ctx{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:.85rem;margin-bottom:12px}
+
+/* Checklist */
+.pr{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--soft)}
+.pr input[type=checkbox]{width:18px;height:18px;margin-top:3px;accent-color:var(--accent)}
+
+/* Guide */
+.guide h3{margin-top:1.2em}
+.guide dl dt{font-weight:700;margin-top:.7em}
+.guide dl dd{margin:0 0 .6em 0}
+.guide details.gd{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0}
+.guide details.gd summary{cursor:pointer}
+.guide dd ul{margin:.2em 0 .3em 1.1em;padding:0}
+
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.footer{color:var(--muted);font-size:.75rem;text-align:center;margin-top:30px}
+.printonly{display:none}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1d2421;color:#fff;padding:8px 14px;border-radius:8px;font-size:.88rem;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+
+@media print{
+  @page{size:A4;margin:14mm}
+  html,body{background:#fff;font-size:11.5px}
+  .top,.tabbar,.banner,.noprint,.toast,#hpop,#tocpop{display:none!important}
+  main{padding:0;max-width:none}
+  .card{box-shadow:none;break-inside:avoid;border-color:#ccc}
+  .printonly{display:block}
+  .pbreak{break-before:page}
+  table{font-size:10px}
+  .tw{overflow:visible}
+  th,td{padding:4px 5px}
+  .num{white-space:normal}
+  table.otab{font-size:9px}
+  table.otab th{font-size:8.5px}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .toc{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+  .toc .col:not(:last-child)::after{content:"→";right:-10px;left:auto;top:2px;bottom:auto}
+  .toc .it{font-size:9.5px;padding:3px 5px}
+  .toc .col h4{font-size:8.5px}
+  .kpi.big{background:#fff;color:var(--ink);border:2px solid var(--accent)}
+  .kpi.big .l{color:var(--muted)}
+  a{color:inherit;text-decoration:none}
+}
+
+body{background:#fff} main.report{max-width:1040px;margin:0 auto;padding:24px 16px 60px}</style></head>
+<body><main class="report"><div class="card" style="border:2px dashed #d9a441;color:var(--contoh)"><b>CONTOH — angka dummy, bukan data nyata.</b></div>
+  <div class="card rp-head"><div class="small muted">Laporan SROI · untuk CONTOH: calon mitra CSR · 26 November 2026</div>
+    <h1 style="font-size:1.5rem;margin:.3em 0">CONTOH – Bank sampah ibu rumah tangga di 2 desa</h1>
+    <div class="small"><b>Tahap:</b> Evaluasi · <b>Organisasi:</b> CONTOH (angka dummy) · <b>Lokasi:</b> Desa Sukamaju, Desa Mekarsari · <b>Periode:</b> 2024–2025 (23 bulan) · <b>Disusun oleh:</b> Tim CSR</div>
+    <p style="margin-top:8px"><b>Tujuan:</b> CONTOH: 40 ibu rumah tangga di 2 desa mendapat penghasilan tambahan Rp 250.000–300.000 per bulan dari bank sampah, dan 18 ton sampah per tahun tidak lagi dibuang ke sungai, pada akhir 2025.</p>
+    <p class="small"><b>Lingkup:</b> CONTOH: menilai perubahan pada ibu peserta, lingkungan desa, dan perusahaan (PR value) dari Januari 2024 sampai November 2025. Pengepul dan pemerintah desa dicatat sebagai stakeholder; dampak pada pengepul dihitung lewat displacement.<br>Periode: Januari 2024 – November 2025.</p>
+  </div>
+  <div class="card"><h2>Cerita program</h2><div class="story">
+    <div class="st-col"><h4>Masalah</h4><p>CONTOH: sampah rumah tangga dibuang/dibakar, ibu rumah tangga minim sumber penghasilan tambahan.</p></div>
+    <div class="st-col"><h4>Kegiatan</h4><ul><li>Pelatihan pemilahan sampah</li><li>Pengadaan alat bank sampah</li><li>Pendampingan</li></ul></div>
+    <div class="st-col"><h4>Perubahan yang terjadi</h4><ul><li>Penghasilan tambahan dari penjualan sampah terpilah <span class="stb stb-terukur">Terukur</span></li><li>Penghasilan tambahan dari penjualan sampah terpilah <span class="stb stb-proyeksi">Proyeksi</span></li><li>Meningkatnya keterampilan memilah dan mengolah sampah <span class="stb stb-proyeksi">Proyeksi</span></li><li>Berkurangnya sampah yang dibuang ke TPA dan sungai <span class="stb stb-proyeksi">Proyeksi</span></li><li>Bertambahnya beban waktu ibu untuk memilah sampah <span class="neg">(negatif)</span> <span class="stb stb-proyeksi">Proyeksi</span></li><li class="muted">+2 lainnya</li></ul></div>
+    <div class="st-col"><h4>Nilai sosial</h4><p class="big">1 : 1,49</p><p class="small">hasil evaluasi · kembali ±15,4 bln</p></div>
+    <div class="st-col"><h4>SDGs</h4><span class="sdgb utama" title="Tujuan utama">SDG 12 · Konsumsi dan Produksi yang Bertanggung Jawab</span><span class="sdgb" title="Tujuan pendukung">SDG 8 · Pekerjaan Layak dan Pertumbuhan Ekonomi</span></div>
+  </div><div class="live" style="margin-top:12px">Selama 2024–2025, setiap Rp 1 investasi menghasilkan nilai sosial sekitar <b>Rp 1,49</b> (nilai saat ini dengan rate 5,375%, setelah fiksasi dampak). Investasi kembali dalam sekitar <b>15,4 bulan</b>. Angka ini berasal dari 6 outcome yang dirupiahkan; 1 outcome lain dicatat kualitatif. Dalam uji sensitivitas, rasio berada di kisaran 1 : 1,12 sampai 1 : 1,86. Tanpa manfaat bagi perusahaan (mis. PR value), rasionya 1 : 1,33.</div></div>
+  
+  <div class="kpis">
+    <div class="kpi big"><div class="l">Rasio SROI 2024–2025</div><div class="v">1 : 1,49</div>
+      <div class="tiny" style="opacity:.9">Tiap Rp 1 investasi → nilai sosial sekitar Rp 1,49<br>Tanpa manfaat pemrakarsa: 1 : 1,33</div></div>
+    <div class="kpi"><div class="l">Nilai manfaat saat ini</div><div class="v">Rp&nbsp;140,5&nbsp;jt</div><div class="tiny muted">Rp&nbsp;140.548.914</div></div>
+    <div class="kpi"><div class="l">Investasi saat ini</div><div class="v">Rp&nbsp;94,2&nbsp;jt</div><div class="tiny muted">nominal Rp&nbsp;90.425.000</div></div>
+    <div class="kpi"><div class="l">Nilai bersih (NPV)</div><div class="v" style="color:inherit">Rp&nbsp;46,3&nbsp;jt</div><div class="tiny muted">manfaat − investasi (nilai saat ini)</div></div>
+    <div class="kpi"><div class="l">Payback period</div><div class="v">15,4 bln</div><div class="tiny muted">dari 23 bulan periode</div></div>
+    <div class="kpi"><div class="l">Fiksasi dampak</div><div class="v">45,7%</div><div class="tiny muted">nilai kotor yang dikurangi DW, Attr, Disp, DO</div></div>
+  </div>
+  <div class="tiny muted" style="margin-top:6px">Rate 5,375% · nilai saat ini di tahun 2025</div><div class="card" style="margin-top:14px"><h2>Per tahun</h2><div class="tw"><table>
+    <thead><tr><th>Tahun</th><th class="num">Investasi</th><th class="num">Investasi saat ini</th><th class="num">Manfaat kotor</th><th class="num">Manfaat bersih</th><th class="num">Faktor</th><th class="num">Manfaat saat ini</th><th class="num">SROI</th><th class="num">Payback</th></tr></thead>
+    <tbody><tr><td>2024 <span class="tiny muted">(12 bln)</span></td><td class="num">Rp&nbsp;71.000.000</td><td class="num">Rp&nbsp;74.816.250</td><td class="num">Rp&nbsp;133.200.000</td><td class="num">Rp&nbsp;68.793.750</td><td class="num">× 1,0538</td><td class="num">Rp&nbsp;72.491.414</td><td class="num"><b>1 : 0,97</b></td><td class="num">12,4 bln</td></tr><tr><td>2025 <span class="tiny muted">(11 bln)</span></td><td class="num">Rp&nbsp;19.425.000</td><td class="num">Rp&nbsp;19.425.000</td><td class="num">Rp&nbsp;137.950.000</td><td class="num">Rp&nbsp;68.057.500</td><td class="num">× 1,0000</td><td class="num">Rp&nbsp;68.057.500</td><td class="num"><b>1 : 3,50</b></td><td class="num">3,1 bln</td></tr>
+    <tr class="tot"><td>Total</td><td class="num">Rp&nbsp;90.425.000</td><td class="num">Rp&nbsp;94.241.250</td><td class="num">Rp&nbsp;271.150.000</td><td class="num">Rp&nbsp;136.851.250</td><td></td><td class="num">Rp&nbsp;140.548.914</td><td class="num">1 : 1,49</td><td class="num">15,4 bln</td></tr></tbody>
+  </table></div>
+  <div class="tiny muted">SROI per tahun = manfaat saat ini tahun itu ÷ investasi saat ini tahun itu. Tahun tanpa investasi tidak punya rasio sendiri, tapi manfaatnya tetap masuk total.</div></div>
+  <div class="card rp-outcomes"><h2>Outcome, target &amp; indikator</h2><div class="tw"><table><thead><tr><th>#</th><th>Outcome</th><th>Stakeholder</th><th>Indikator</th><th>Baseline</th><th>Target</th><th>Realisasi</th><th>Status</th><th class="num">Nilai saat ini</th></tr></thead><tbody>
+    <tr><td>1</td><td>Penghasilan tambahan dari penjualan sampah terpilah</td><td>Ibu rumah tangga peserta</td><td>Rata-rata penghasilan tambahan per bulan</td>
+        <td>Rp 0 (belum ada bank sampah)</td><td>Rata-rata Rp 300.000 per bulan</td><td>Rp 300.000 per bulan (buku setoran, 25 peserta aktif)</td><td><span class="stb stb-terukur">Terukur</span></td>
+        <td class="num">Rp&nbsp;89.079.750</td></tr><tr><td>2</td><td>Penghasilan tambahan dari penjualan sampah terpilah</td><td>Ibu rumah tangga peserta</td><td>Rata-rata penghasilan tambahan per bulan</td>
+        <td>–</td><td>Rata-rata Rp 250.000 per bulan</td><td>–</td><td><span class="stb stb-proyeksi">Proyeksi</span></td>
+        <td class="num">Rp&nbsp;44.539.875</td></tr><tr><td>3</td><td>Meningkatnya keterampilan memilah dan mengolah sampah</td><td>Ibu rumah tangga peserta</td><td>Peningkatan skor keterampilan (pre-post test)</td>
+        <td>–</td><td>Skor keterampilan naik 40%</td><td>–</td><td><span class="stb stb-proyeksi">Proyeksi</span></td>
+        <td class="num">Rp&nbsp;12.455.156</td></tr><tr><td>4</td><td>Berkurangnya sampah yang dibuang ke TPA dan sungai</td><td>Pemerintah desa</td><td>Ton sampah terpilah dan terjual per tahun</td>
+        <td>–</td><td>18 ton sampah per tahun terpilah</td><td>–</td><td><span class="stb stb-proyeksi">Proyeksi</span></td>
+        <td class="num">Rp&nbsp;3.119.133</td></tr><tr><td>5</td><td>Bertambahnya beban waktu ibu untuk memilah sampah <span style="color:var(--neg)">(negatif)</span></td><td>Ibu rumah tangga peserta</td><td>Jam per bulan untuk memilah</td>
+        <td>–</td><td>–</td><td>–</td><td><span class="stb stb-proyeksi">Proyeksi</span></td>
+        <td class="num">−Rp&nbsp;23.645.000</td></tr><tr><td>6</td><td>Meningkatnya koordinasi desa dalam pengelolaan sampah</td><td>Pemerintah desa</td><td>Peraturan desa tentang sampah disusun</td>
+        <td>–</td><td>–</td><td>–</td><td><span class="stb stb-proyeksi">Proyeksi</span></td>
+        <td class="num"><span class="tiny muted">kualitatif</span></td></tr><tr><td>7</td><td>Meningkatnya reputasi perusahaan dari publikasi program</td><td>Perusahaan (pemrakarsa)</td><td>Jumlah dan nilai pemberitaan</td>
+        <td>–</td><td>–</td><td>–</td><td><span class="stb stb-proyeksi">Proyeksi</span></td>
+        <td class="num">Rp&nbsp;15.000.000</td></tr>
+  </tbody></table></div></div>
+  
+  <div class="card rp-grafik"><h2>Dari nilai kotor ke nilai saat ini</h2><div class="bars wf"><div class="b"><div>Nilai kotor (outcome positif)</div><div class="track"><div class="fill wf-tot" style="left:0.00%;width:100.00%"></div></div><div class="num">Rp&nbsp;294,2&nbsp;jt</div></div><div class="b"><div>− Deadweight</div><div class="track"><div class="fill wf-neg" style="left:81.18%;width:18.82%"></div></div><div class="num">−Rp&nbsp;55,4&nbsp;jt</div></div><div class="b"><div>− Attribution</div><div class="track"><div class="fill wf-neg" style="left:63.25%;width:17.94%"></div></div><div class="num">−Rp&nbsp;52,8&nbsp;jt</div></div><div class="b"><div>− Displacement</div><div class="track"><div class="fill wf-neg" style="left:57.97%;width:5.28%"></div></div><div class="num">−Rp&nbsp;15,5&nbsp;jt</div></div><div class="b"><div>− Drop-off</div><div class="track"><div class="fill wf-neg" style="left:54.34%;width:3.62%"></div></div><div class="num">−Rp&nbsp;10,7&nbsp;jt</div></div><div class="b"><div>= Nilai bersih</div><div class="track"><div class="fill wf-tot" style="left:0.00%;width:54.34%"></div></div><div class="num">Rp&nbsp;159,9&nbsp;jt</div></div><div class="b"><div>− Outcome negatif</div><div class="track"><div class="fill wf-neg" style="left:46.52%;width:7.82%"></div></div><div class="num">−Rp&nbsp;23,0&nbsp;jt</div></div><div class="b"><div>+ Penyesuaian ke nilai saat ini (tahun 2025)</div><div class="track"><div class="fill wf-pos" style="left:46.52%;width:1.26%"></div></div><div class="num">Rp&nbsp;3,7&nbsp;jt</div></div><div class="b"><div>= Nilai saat ini</div><div class="track"><div class="fill wf-tot" style="left:0.00%;width:47.78%"></div></div><div class="num">Rp&nbsp;140,5&nbsp;jt</div></div></div><div class="tiny muted">Pengurangan dihitung berurutan: deadweight dulu, lalu attribution, displacement, dan drop-off. Penyesuaian ke nilai saat ini memakai rate 5,375%.</div></div>
+  <div class="card"><h2>Per lokasi / sub-program</h2>
+    <div class="tw"><table><thead><tr><th>Lokasi</th><th class="num">Investasi saat ini</th><th class="num">Manfaat saat ini</th><th class="num">SROI</th><th class="num">Payback</th></tr></thead>
+    <tbody><tr><td>Desa Sukamaju</td><td class="num">Rp&nbsp;55.311.250</td><td class="num">Rp&nbsp;101.534.906</td><td class="num"><b>1 : 1,84</b></td><td class="num">12,5 bln</td></tr><tr><td>Desa Mekarsari</td><td class="num">Rp&nbsp;37.005.000</td><td class="num">Rp&nbsp;44.539.875</td><td class="num"><b>1 : 1,20</b></td><td class="num">19,1 bln</td></tr><tr><td>Bersama / tidak spesifik<div class="tiny muted">hanya masuk gabungan, tidak punya rasio sendiri</div></td><td class="num">Rp&nbsp;1.925.000</td><td class="num">−Rp&nbsp;5.525.867</td><td class="num"><b>–</b></td><td class="num">–</td></tr><tr class="tot"><td>Gabungan program</td><td class="num">Rp&nbsp;94.241.250</td><td class="num">Rp&nbsp;140.548.914</td><td class="num">1 : 1,49</td><td class="num">15,4 bln</td></tr></tbody></table></div>
+    <div class="tiny muted">SROI per lokasi hanya memakai investasi dan outcome yang ditandai lokasi itu. Biaya bersama yang tidak dibagi ke lokasi hanya masuk gabungan; bagi dengan rumus (mis. 17.646.640 / 2) kalau ingin rasio per lokasi lebih akurat.</div></div>
+  
+  <div class="card rp-anggaran"><h2>Anggaran &amp; dukungan</h2><p><b>Dukungan yang diminta:</b> Rp&nbsp;88.500.000</p>
+    <div class="tw"><table><thead><tr><th>Tahun</th><th>Uraian</th><th class="num">Nilai</th><th>Sumber</th></tr></thead><tbody><tr><td>2024</td><td>Pelatihan, alat, dan pendampingan bank sampah<div class="tiny muted">Desa Sukamaju</div></td><td class="num">Rp&nbsp;40.000.000</td><td>CONTOH: realisasi anggaran 2024</td></tr><tr><td>2024</td><td>Pelatihan, alat, dan pendampingan bank sampah<div class="tiny muted">Desa Mekarsari</div></td><td class="num">Rp&nbsp;25.000.000</td><td>CONTOH: realisasi anggaran 2024</td></tr><tr><td>2024</td><td>Pameran produk daur ulang (biaya bersama, dibagi 2 desa)<div class="tiny muted">Desa Sukamaju</div></td><td class="num">Rp&nbsp;3.000.000</td><td>CONTOH: laporan kegiatan pameran</td></tr><tr><td>2024</td><td>Pameran produk daur ulang (biaya bersama, dibagi 2 desa)<div class="tiny muted">Desa Mekarsari</div></td><td class="num">Rp&nbsp;3.000.000</td><td>CONTOH: laporan kegiatan pameran</td></tr><tr><td>2025</td><td>Pendampingan lanjutan<div class="tiny muted">Desa Sukamaju</div></td><td class="num">Rp&nbsp;10.000.000</td><td>CONTOH: realisasi anggaran 2025</td></tr><tr><td>2025</td><td>Pendampingan lanjutan<div class="tiny muted">Desa Mekarsari</div></td><td class="num">Rp&nbsp;7.500.000</td><td>CONTOH: realisasi anggaran 2025</td></tr><tr><td>2025</td><td>Pajak 11% atas jasa vendor pendampingan</td><td class="num">Rp&nbsp;1.925.000</td><td>CONTOH: faktur vendor</td></tr>
+    <tr class="tot"><td colspan="2">Total anggaran (semua kontribusi)</td><td class="num">Rp&nbsp;90.425.000</td><td></td></tr></tbody></table></div></div>
+  
+  <div class="card rp-toc"><h2>Theory of Change</h2><div class="toc-ctx"><div><b>Masalah / konteks:</b> CONTOH: sampah rumah tangga dibuang/dibakar, ibu rumah tangga minim sumber penghasilan tambahan.</div><div><b>Sasaran:</b> CONTOH: 40 ibu rumah tangga di 2 desa</div></div>
+    <div class="toc-wrap" data-toc="">
+      <div class="toc"><div class="col"><h4>Input<small>sumber daya</small></h4><div class="it" data-item="nzw73ttrdv" data-node="nzw73ttrdv" data-kind="item">
+    <span class="it-t">Dana Rp 71 juta (2024) </span>
+    
+    
+    
+  </div><div class="it" data-item="u2aua3trdv" data-node="u2aua3trdv" data-kind="item">
+    <span class="it-t">Pendampingan lanjutan Rp 17,5 juta (2025) </span>
+    
+    
+    
+  </div></div><div class="col"><h4>Kegiatan<small>yang dikerjakan</small></h4><div class="it" data-item="r1gs9otrdv" data-node="r1gs9otrdv" data-kind="item">
+    <span class="it-t">Pelatihan pemilahan sampah </span>
+    
+    
+    <div class="it-to">→ 40 ibu dilatih</div>
+  </div><div class="it" data-item="5zvrnatrdv" data-node="5zvrnatrdv" data-kind="item">
+    <span class="it-t">Pengadaan alat bank sampah </span>
+    
+    
+    <div class="it-to">→ 2 bank sampah beroperasi</div>
+  </div><div class="it" data-item="j95pmvtrdv" data-node="j95pmvtrdv" data-kind="item">
+    <span class="it-t">Pendampingan </span>
+    
+    
+    <div class="it-to">→ 2 bank sampah beroperasi; 40 ibu dilatih</div>
+  </div></div><div class="col"><h4>Output<small>hasil langsung</small></h4><div class="it" data-item="1mmwe6trdv" data-node="1mmwe6trdv" data-kind="item">
+    <span class="it-t">40 ibu dilatih </span>
+    
+    
+    <div class="it-to">→ Ibu paham cara memilah sampah; Ibu tahu harga jual tiap jenis sampah</div>
+  </div><div class="it" data-item="dxexdvtrdv" data-node="dxexdvtrdv" data-kind="item">
+    <span class="it-t">2 bank sampah beroperasi </span>
+    
+    
+    <div class="it-to">→ Ibu tahu harga jual tiap jenis sampah</div>
+  </div></div><div class="col"><h4>Outcome jangka pendek<small>pengetahuan, sikap, akses</small></h4><div class="it" data-item="nxu4a2trdv" data-node="nxu4a2trdv" data-kind="item">
+    <span class="it-t">Ibu paham cara memilah sampah </span>
+    
+    
+    <div class="it-to">→ Meningkatnya keterampilan memilah dan m…; Berkurangnya sampah yang dibuang ke TPA…</div>
+  </div><div class="it" data-item="ihrn1etrdv" data-node="ihrn1etrdv" data-kind="item">
+    <span class="it-t">Ibu tahu harga jual tiap jenis sampah </span>
+    
+    
+    <div class="it-to">→ Penghasilan tambahan dari penjualan sam…; Penghasilan tambahan dari penjualan sam…</div>
+  </div></div><div class="col"><h4>Outcome jangka menengah<small>perilaku, kondisi</small></h4><div class="it card-node" data-item="9ag10ltrdu" data-node="9ag10ltrdu" data-kind="card">
+    <span class="it-t">Penghasilan tambahan dari penjualan sampah terpilah <span class="tm tm-ok">dirupiahkan</span></span>
+    
+    
+    <div class="it-to">→ Kesejahteraan keluarga meningkat</div>
+  </div><div class="it card-node" data-item="2r1ls2trdu" data-node="2r1ls2trdu" data-kind="card">
+    <span class="it-t">Penghasilan tambahan dari penjualan sampah terpilah <span class="tm tm-ok">dirupiahkan</span></span>
+    
+    
+    <div class="it-to">→ Kesejahteraan keluarga meningkat</div>
+  </div><div class="it card-node" data-item="2t9zpytrdu" data-node="2t9zpytrdu" data-kind="card">
+    <span class="it-t">Meningkatnya keterampilan memilah dan mengolah sampah <span class="tm tm-ok">dirupiahkan</span></span>
+    
+    
+    <div class="it-to">→ Kesejahteraan keluarga meningkat</div>
+  </div><div class="it card-node" data-item="0lmj13trdu" data-node="0lmj13trdu" data-kind="card">
+    <span class="it-t">Berkurangnya sampah yang dibuang ke TPA dan sungai <span class="tm tm-ok">dirupiahkan</span></span>
+    
+    
+    <div class="it-to">→ Lingkungan desa lebih bersih</div>
+  </div><div class="it card-node" data-item="lkwsp9trdu" data-node="lkwsp9trdu" data-kind="card">
+    <span class="it-t">Bertambahnya beban waktu ibu untuk memilah sampah <span class="tm tm-neg">negatif</span></span>
+    
+    
+    
+  </div><div class="it card-node" data-item="nyltentrdu" data-node="nyltentrdu" data-kind="card">
+    <span class="it-t">Meningkatnya koordinasi desa dalam pengelolaan sampah <span class="tm">kualitatif</span></span>
+    
+    
+    <div class="it-to">→ Lingkungan desa lebih bersih</div>
+  </div><div class="it card-node" data-item="9kckyrtrdu" data-node="9kckyrtrdu" data-kind="card">
+    <span class="it-t">Meningkatnya reputasi perusahaan dari publikasi program <span class="tm tm-ok">dirupiahkan</span></span>
+    
+    
+    
+  </div></div><div class="col"><h4>Impact<small>jangka panjang</small></h4><div class="it" data-item="hscmqqtrdv" data-node="hscmqqtrdv" data-kind="item">
+    <span class="it-t">Kesejahteraan keluarga meningkat </span>
+    
+    
+    
+  </div><div class="it" data-item="t3y5yqtrdv" data-node="t3y5yqtrdv" data-kind="item">
+    <span class="it-t">Lingkungan desa lebih bersih </span>
+    
+    
+    
+  </div></div></div>
+      
+    </div>
+    <div class="toc-ctx" style="margin-top:12px"><div><b>Asumsi:</b> CONTOH: harga jual sampah stabil; pengepul tetap mau membeli; ibu punya waktu memilah.</div><div><b>Risiko &amp; mitigasi:</b> CONTOH: harga sampah anjlok → kerja sama dengan 2 pengepul/offtaker dan olah sampah organik jadi kompos.</div><div><b>Bukti / rujukan:</b> CONTOH: kuesioner pre-post 40 ibu; program serupa di desa tetangga masih berjalan setelah 3 tahun.</div></div>
+    <div class="toc-sdg"><b>Kontribusi SDGs:</b> <span class="sdgb utama" title="Tujuan utama">SDG 12 · Konsumsi dan Produksi yang Bertanggung Jawab</span><span class="sdgb" title="Tujuan pendukung">SDG 8 · Pekerjaan Layak dan Pertumbuhan Ekonomi</span></div></div>
+  <div class="card rp-selaras"><h2>Regulasi &amp; SDGs</h2><h3>SDGs</h3><div class="toc-sdg" style="margin:0 0 8px"><span class="sdgb utama" title="Tujuan utama">SDG 12 · Konsumsi dan Produksi yang Bertanggung Jawab</span><span class="sdgb" title="Tujuan pendukung">SDG 8 · Pekerjaan Layak dan Pertumbuhan Ekonomi</span></div><div class="tw"><table><thead><tr><th>Tujuan</th><th>Peran</th><th>Target</th><th>Outcome terkait</th><th>Kontribusi</th></tr></thead><tbody>
+      <tr><td>SDG 12 · Konsumsi dan Produksi yang Bertanggung Jawab</td><td>Utama</td><td>12.5 – Mengurangi timbulan sampah (cegah, kurangi, daur ulang, guna ulang)</td><td>Berkurangnya sampah yang dibuang ke TPA dan sungai</td><td>CONTOH: 18 ton sampah per tahun terpilah dan terjual lewat bank sampah.</td></tr><tr><td>SDG 8 · Pekerjaan Layak dan Pertumbuhan Ekonomi</td><td>Pendukung</td><td>8.3 – Kewirausahaan dan UMKM, termasuk akses layanan keuangan</td><td>Penghasilan tambahan dari penjualan sampah terpilah</td><td>CONTOH: 40 ibu mendapat penghasilan tambahan Rp 250.000–300.000 per bulan.</td></tr></tbody></table></div>
+    <h3 style="margin-top:12px">Regulasi terkait</h3><div class="tw"><table><thead><tr><th>Regulasi / standar</th><th>Sifat</th><th>Pasal</th><th>Kaitan</th></tr></thead><tbody>
+      <tr><td>UU No. 40 Tahun 2007 tentang Perseroan Terbatas (Pasal 74, TJSL)</td><td>Kewajiban yang dipenuhi</td><td>Pasal 74</td><td>CONTOH: program dianggarkan sebagai pelaksanaan tanggung jawab sosial dan lingkungan perseroan.</td></tr><tr><td>UU No. 18 Tahun 2008 tentang Pengelolaan Sampah</td><td>Mendukung program pemerintah</td><td>CONTOH: ketentuan pengurangan sampah</td><td>CONTOH: bank sampah mendorong pemilahan dan daur ulang di sumber.</td></tr></tbody></table></div></div>
+  <div class="card rp-bisnis"><h2>Manfaat bisnis &amp; creating shared value</h2><p class="small">CONTOH: Program menyelesaikan masalah sampah dan penghasilan ibu rumah tangga, sekaligus membuka jalan bagi warga untuk punya rekening bank.</p>
+    <div class="tw"><table><thead><tr><th>Unit / manfaat bisnis</th><th>Outcome sosial terkait</th><th>Bagaimana terjadi</th><th>Indikator</th><th>Status bukti</th></tr></thead><tbody>
+      <tr><td><b>CONTOH: Kantor cabang terdekat</b><div class="small">Nasabah baru dari warga desa</div><div class="tiny muted">CSV: 1. Produk &amp; pasar baru</div></td>
+        <td>–</td><td>–</td><td>Jumlah rekening baru dari peserta</td>
+        <td><span class="stb stb-potensi">Potensi</span></td>
+        </tr><tr><td><b>CONTOH: Tim komunikasi</b><div class="small">PR value (dihitung sebagai outcome pemrakarsa)</div></td>
+        <td>–</td><td>–</td><td>Jumlah dan nilai pemberitaan</td>
+        <td><span class="stb stb-potensi">Potensi</span></td>
+        </tr></tbody></table></div>
+      <p class="tiny muted">Manfaat bisnis disajikan terpisah dan tidak menambah rasio SROI, kecuali outcome stakeholder jenis pemrakarsa (ditampilkan juga rasio tanpa itu).</p></div>
+  <div class="card rp-keberlanjutan"><h2>Keberlanjutan, asumsi &amp; risiko</h2><p><b>Keberlanjutan setelah pendanaan:</b> CONTOH: bank sampah dikelola BUMDes; hasil penjualan menutup biaya operasional; pendamping melatih 2 kader lokal.</p><p><b>Asumsi:</b> CONTOH: harga jual sampah stabil; pengepul tetap mau membeli; ibu punya waktu memilah.</p><p><b>Risiko &amp; mitigasi:</b> CONTOH: harga sampah anjlok → kerja sama dengan 2 pengepul/offtaker dan olah sampah organik jadi kompos.</p></div>
+  
+  <div class="card rp-metode"><h2>Cara hitung &amp; rate</h2><div class="formula">
+    <b>Cara hitung</b> (mengikuti worksheet perhitungan SROI konsultan dan <i>A Guide to Social Return on Investment</i>, Cabinet Office UK 2012)
+    <ol style="margin:.4em 0 0 1.1em;padding:0">
+      <li>Nilai manfaat kotor per tahun = <code>harga satuan × faktor × jumlah</code> (diisi per tahun, boleh rumus)</li>
+      <li>Nilai bersih tahun t = <code>nilai kotor × (1 − deadweight) × (1 − attribution) × (1 − displacement) × (1 − drop-off)</code>, dengan persen fiksasi dampak tahun itu</li>
+      <li>Nilai saat ini = <code>nilai tahun t × (1 + r)^(2025 − t)</code>, r = <b>5,375%</b> (rata-rata rate per tahun). Berlaku untuk manfaat <b>dan</b> investasi.</li>
+      <li>Rasio SROI = <code>Σ manfaat saat ini ÷ Σ investasi saat ini</code>, per tahun dan total. Outcome negatif mengurangi total; outcome kualitatif tidak dihitung.</li>
+      <li>Payback period = <code>investasi saat ini ÷ (manfaat saat ini ÷ jumlah bulan periode)</code>, dalam bulan.</li>
+    </ol>
+    <div class="tiny muted" style="margin-top:6px">Penyesuaian dihitung dengan perkalian. Rasio antar program hanya bisa dibandingkan kalau metode, proxy, dan rate-nya sama.</div>
+  </div><p class="small" style="margin-top:8px"><b>Alasan rate:</b> CONTOH: rata-rata BI Rate 2024 (6%) dan 2025 (4,75%), mengikuti cara worksheet konsultan. Cek angka resmi di situs Bank Indonesia.</p></div>
+  
+  
+  <div class="footer">Disusun dengan Kalkulator SROI v2.2 · rumus mengikuti worksheet perhitungan SROI konsultan dan A Guide to Social Return on Investment (Cabinet Office UK, 2012)</div></main></body></html>

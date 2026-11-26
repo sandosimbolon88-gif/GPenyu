@@ -2797,24 +2797,6 @@ function tChecklist(){
 }
 
 /* ---- Ringkasan ---- */
-function selarasPrint(p){
-  const ocName = id => { const i = p.outcomes.findIndex(o=>o.id===id); return i<0 ? '' : `#${i+1} ${p.outcomes[i].outcome||''}`; };
-  const reg = p.regulasi.filter(r=>!isBlank(r.nama));
-  const sdg = p.sdgs.filter(g=>g.goal);
-  const un = p.units.filter(u=>!isBlank(u.nama));
-  if (!reg.length && !sdg.length && !un.length && isBlank(p.csvCatatan)) return '';
-  return `<div class="card"><h2>Keselarasan program</h2>
-    ${reg.length?`<h3>Regulasi terkait</h3><div class="tw"><table><thead><tr><th>Regulasi / standar</th><th>Sifat</th><th>Pasal</th><th>Kaitan</th><th>Bukti</th></tr></thead><tbody>
-      ${reg.map(r=>`<tr><td>${esc(r.nama)}</td><td>${esc(optLabel(REG_SIFAT,r.sifat))}</td><td>${nl2br(r.pasal)}</td><td>${nl2br(r.kaitan)}</td><td>${nl2br(r.bukti)}</td></tr>`).join('')}</tbody></table></div>`:''}
-    ${sdg.length?`<h3 style="margin-top:12px">SDGs</h3><div class="tw"><table><thead><tr><th>Tujuan</th><th>Peran</th><th>Target</th><th>Outcome terkait</th><th>Kontribusi</th></tr></thead><tbody>
-      ${sdg.map(g=>`<tr><td>${esc(sdgLabel(g.goal))}</td><td>${g.peran==='utama'?'Utama':'Pendukung'}</td><td>${esc(g.target)}</td><td>${esc(ocName(g.outcomeId))}</td><td>${nl2br(g.kontribusi)}</td></tr>`).join('')}</tbody></table></div>`:''}
-    ${(un.length||!isBlank(p.csvCatatan))?`<h3 style="margin-top:12px">Unit terkait & creating shared value</h3>
-      ${!isBlank(p.csvCatatan)?`<p class="small">${nl2br(p.csvCatatan)}</p>`:''}
-      ${un.length?`<div class="tw"><table><thead><tr><th>Unit</th><th>Jenis</th><th>Peran</th><th>Manfaat bagi unit/bisnis</th><th>CSV</th><th>Indikator</th><th>Status</th></tr></thead><tbody>
-      ${un.map(u=>`<tr><td>${esc(u.nama)}${u.pic?`<div class="tiny muted">${esc(u.pic)}</div>`:''}</td><td>${esc(optLabel(UNIT_JENIS,u.jenis))}</td><td>${nl2br(u.peran)}</td><td>${nl2br(u.manfaat)}</td><td>${u.csv?esc(optLabel(csvOptions(),u.csv)):'–'}</td><td>${nl2br(u.indikator)}</td><td>${esc(optLabel(UNIT_STATUS,u.status))}</td></tr>`).join('')}</tbody></table></div>
-      <p class="tiny muted">Unit terkait dicatat sebagai dokumentasi. Hanya outcome stakeholder jenis "Pemrakarsa program" yang ikut dihitung (lihat rasio dengan dan tanpa pemrakarsa).</p>`:''}`:''}
-  </div>`;
-}
 /* ---- Laporan: pilih bagian, untuk mitra CSR atau lengkap, cetak/PDF dan simpan HTML ---- */
 function bisnisPrint(p, internal){
   const un = p.units.filter(u=>!isBlank(u.nama));
@@ -2933,7 +2915,7 @@ function tPanduan(){
   return `<div class="card guide">
   <h2>Cara pakai untuk tim</h2>
   <ol>
-    <li>Buka file <b>sroi-v2.html</b> dengan double-click (Chrome, Edge atau Safari). Tidak perlu internet.</li>
+    <li>Buka file <b>Kalkulator-SROI.html</b> dengan double-click (Chrome, Edge atau Safari). Tidak perlu internet.</li>
     <li>Klik <b>+ Baru</b> untuk program baru, lalu pilih <b>tahap</b> di tab Program atau ⚙ Atur tampilan: <b>Usulan</b> untuk proposal, <b>Evaluasi</b> untuk menilai hasil. Tab tersusun sesuai tahap; ikuti nomornya. Progres terlihat di <b>Ikhtisar</b>.</li>
     <li>Program usulan yang sudah berjalan: buka Ikhtisar → <b>Mulai evaluasi</b>. Angka usulan disimpan sebagai pembanding, lalu isi realisasi tiap outcome. Laporan menampilkan usulan vs evaluasi.</li>
     <li>Untuk mitra CSR: tab <b>Laporan</b> → <i>Ringkas untuk mitra CSR</i> → Cetak/PDF atau Simpan laporan HTML.</li>
@@ -3239,7 +3221,7 @@ $('#fileIn').addEventListener('change', e=>{
     let d; try{ d = JSON.parse(rd.result); }catch(err){ alert('File tidak bisa dibaca. Pastikan ini file .json dari Kalkulator SROI.'); return; }
     const list = d.programs ? d.programs : (d.program ? [d.program] : (d.outcomes ? [d] : null));
     if (!list || !list.length){ alert('File ini bukan file program Kalkulator SROI.'); return; }
-    if (d.schema && d.schema > SCHEMA){ alert('File ini dibuat versi aplikasi yang lebih baru. Minta versi terbaru sroi-v2.html.'); return; }
+    if (d.schema && d.schema > SCHEMA){ alert('File ini dibuat versi aplikasi yang lebih baru. Minta versi terbaru Kalkulator-SROI.html.'); return; }
     let lastId = null, n = 0;
     for (const raw of list){
       const p = migrate(raw);

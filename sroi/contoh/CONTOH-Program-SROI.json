@@ -1,0 +1,701 @@
+{
+  "app": "sroi-kalkulator",
+  "appVersion": "2.2",
+  "schema": 5,
+  "exported": "2026-11-26T02:32:58.951Z",
+  "program": {
+    "id": "ne6qnftrdu",
+    "schema": 5,
+    "nama": "CONTOH – Bank sampah ibu rumah tangga di 2 desa",
+    "organisasi": "CONTOH (angka dummy)",
+    "lokasi": "",
+    "periode": "",
+    "jenis": "evaluatif",
+    "tahunAwal": "2024",
+    "tahunAkhir": "2025",
+    "tahunAcuan": "2025",
+    "rateMode": "rata",
+    "rateTetap": "3,5",
+    "rateAlasan": "CONTOH: rata-rata BI Rate 2024 (6%) dan 2025 (4,75%), mengikuti cara worksheet konsultan. Cek angka resmi di situs Bank Indonesia.",
+    "years": {
+      "2024": {
+        "rate": "6",
+        "bulan": "12"
+      },
+      "2025": {
+        "rate": "4,75",
+        "bulan": "11"
+      }
+    },
+    "penyusun": "Tim CSR",
+    "lingkup": "CONTOH: menilai perubahan pada ibu peserta, lingkungan desa, dan perusahaan (PR value) dari Januari 2024 sampai November 2025. Pengepul dan pemerintah desa dicatat sebagai stakeholder; dampak pada pengepul dihitung lewat displacement.\nPeriode: Januari 2024 – November 2025.",
+    "catatan": "",
+    "isContoh": true,
+    "tujuan": "CONTOH: 40 ibu rumah tangga di 2 desa mendapat penghasilan tambahan Rp 250.000–300.000 per bulan dari bank sampah, dan 18 ton sampah per tahun tidak lagi dibuang ke sungai, pada akhir 2025.",
+    "budgetAsk": "88.500.000",
+    "keberlanjutan": "CONTOH: bank sampah dikelola BUMDes; hasil penjualan menutup biaya operasional; pendamping melatih 2 kader lokal.",
+    "sites": [
+      {
+        "id": "vtus9etrdu",
+        "nama": "Desa Sukamaju"
+      },
+      {
+        "id": "8n8873trdu",
+        "nama": "Desa Mekarsari"
+      }
+    ],
+    "stakeholders": [
+      {
+        "id": "p2f13vtrdu",
+        "nama": "Ibu rumah tangga peserta",
+        "jenis": "langsung",
+        "peran": "Penerima manfaat utama",
+        "jumlah": "40",
+        "libat": "CONTOH: kuesioner pre-post 40 peserta + FGD 10 orang",
+        "material": "ya",
+        "alasanMaterial": ""
+      },
+      {
+        "id": "q16on1trdu",
+        "nama": "Pengepul sampah lokal",
+        "jenis": "tidak_langsung",
+        "peran": "Terdampak tidak langsung",
+        "jumlah": "3",
+        "libat": "CONTOH: wawancara 3 pengepul",
+        "material": "tidak",
+        "alasanMaterial": "CONTOH: kehilangan sebagian pasokan sudah diperhitungkan lewat displacement 10% pada outcome penghasilan ibu."
+      },
+      {
+        "id": "zmhbmmtrdu",
+        "nama": "Pemerintah desa",
+        "jenis": "mitra",
+        "peran": "Mitra pelaksana",
+        "jumlah": "2",
+        "libat": "CONTOH: wawancara 2 kepala desa",
+        "material": "ya",
+        "alasanMaterial": ""
+      },
+      {
+        "id": "nrkecztrdu",
+        "nama": "Perusahaan (pemrakarsa)",
+        "jenis": "pemrakarsa",
+        "peran": "Pemrakarsa dan penyandang dana",
+        "jumlah": "1",
+        "libat": "CONTOH: data publikasi dari tim komunikasi",
+        "material": "ya",
+        "alasanMaterial": ""
+      }
+    ],
+    "inputs": [
+      {
+        "id": "pq400utrdu",
+        "tahun": "2024",
+        "siteId": "vtus9etrdu",
+        "uraian": "Pelatihan, alat, dan pendampingan bank sampah",
+        "stakeholderId": "",
+        "jenis": "uang",
+        "nilai": "40.000.000",
+        "sumber": "CONTOH: realisasi anggaran 2024"
+      },
+      {
+        "id": "uf4z6utrdu",
+        "tahun": "2024",
+        "siteId": "8n8873trdu",
+        "uraian": "Pelatihan, alat, dan pendampingan bank sampah",
+        "stakeholderId": "",
+        "jenis": "uang",
+        "nilai": "25.000.000",
+        "sumber": "CONTOH: realisasi anggaran 2024"
+      },
+      {
+        "id": "mlz049trdu",
+        "tahun": "2024",
+        "siteId": "vtus9etrdu",
+        "uraian": "Pameran produk daur ulang (biaya bersama, dibagi 2 desa)",
+        "stakeholderId": "",
+        "jenis": "uang",
+        "nilai": "6.000.000 / 2",
+        "sumber": "CONTOH: laporan kegiatan pameran"
+      },
+      {
+        "id": "t13i8vtrdu",
+        "tahun": "2024",
+        "siteId": "8n8873trdu",
+        "uraian": "Pameran produk daur ulang (biaya bersama, dibagi 2 desa)",
+        "stakeholderId": "",
+        "jenis": "uang",
+        "nilai": "6.000.000 / 2",
+        "sumber": "CONTOH: laporan kegiatan pameran"
+      },
+      {
+        "id": "qxzbu1trdu",
+        "tahun": "2025",
+        "siteId": "vtus9etrdu",
+        "uraian": "Pendampingan lanjutan",
+        "stakeholderId": "",
+        "jenis": "uang",
+        "nilai": "10.000.000",
+        "sumber": "CONTOH: realisasi anggaran 2025"
+      },
+      {
+        "id": "xn9pxktrdu",
+        "tahun": "2025",
+        "siteId": "8n8873trdu",
+        "uraian": "Pendampingan lanjutan",
+        "stakeholderId": "",
+        "jenis": "uang",
+        "nilai": "7.500.000",
+        "sumber": "CONTOH: realisasi anggaran 2025"
+      },
+      {
+        "id": "57lxu6trdu",
+        "tahun": "2025",
+        "siteId": "",
+        "uraian": "Pajak 11% atas jasa vendor pendampingan",
+        "stakeholderId": "",
+        "jenis": "uang",
+        "nilai": "17.500.000 × 11%",
+        "sumber": "CONTOH: faktur vendor"
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "9ag10ltrdu",
+        "stakeholderId": "p2f13vtrdu",
+        "siteId": "vtus9etrdu",
+        "aspek": "ekonomi",
+        "output": "",
+        "outcome": "Penghasilan tambahan dari penjualan sampah terpilah",
+        "indikator": "Rata-rata penghasilan tambahan per bulan",
+        "sumberData": "",
+        "negatif": false,
+        "kualitatif": false,
+        "metode": "income",
+        "proxyUraian": "",
+        "deskripsi": "Income approach – penghasilan tambahan dari penjualan sampah — CONTOH: 25 ibu × rata-rata Rp 300.000 per bulan × jumlah bulan dalam periode (12 bulan di 2024, 11 bulan di 2025).",
+        "proxySumber": "CONTOH: buku setoran bank sampah Jan 2024 – Nov 2025",
+        "years": {
+          "2024": {
+            "nilai": "25 × 300.000 × 12",
+            "dw": "20",
+            "attr": "25",
+            "disp": "10",
+            "drop": "0"
+          },
+          "2025": {
+            "nilai": "25 × 300.000 × 11",
+            "dw": "20",
+            "attr": "25",
+            "disp": "10",
+            "drop": "15"
+          }
+        },
+        "baseline": "Rp 0 (belum ada bank sampah)",
+        "target": "Rata-rata Rp 300.000 per bulan",
+        "realisasi": "Rp 300.000 per bulan (buku setoran, 25 peserta aktif)",
+        "status": "terukur",
+        "tocTo": [
+          "hscmqqtrdv"
+        ],
+        "dwAlasan": "CONTOH: dari kuesioner, 8 dari 40 ibu (20%) sudah memilah dan menjual sampah sebelum program.",
+        "attrAlasan": "CONTOH: ada program bank sampah pemda di kecamatan; peserta menilai kontribusinya sekitar 25%.",
+        "dispAlasan": "CONTOH: pengepul lama kehilangan sebagian pasokan, sekitar 10% (wawancara 3 pengepul).",
+        "dropAlasan": "CONTOH: keaktifan setor turun sekitar 15% di tahun kedua (data setoran).",
+        "collapsed": false
+      },
+      {
+        "id": "2r1ls2trdu",
+        "stakeholderId": "p2f13vtrdu",
+        "siteId": "8n8873trdu",
+        "aspek": "ekonomi",
+        "output": "",
+        "outcome": "Penghasilan tambahan dari penjualan sampah terpilah",
+        "indikator": "Rata-rata penghasilan tambahan per bulan",
+        "sumberData": "",
+        "negatif": false,
+        "kualitatif": false,
+        "metode": "income",
+        "proxyUraian": "",
+        "deskripsi": "Income approach – penghasilan tambahan dari penjualan sampah — CONTOH: 15 ibu × rata-rata Rp 250.000 per bulan × jumlah bulan dalam periode.",
+        "proxySumber": "CONTOH: buku setoran bank sampah Jan 2024 – Nov 2025",
+        "years": {
+          "2024": {
+            "nilai": "15 × 250.000 × 12",
+            "dw": "20",
+            "attr": "25",
+            "disp": "10",
+            "drop": "0"
+          },
+          "2025": {
+            "nilai": "15 × 250.000 × 11",
+            "dw": "20",
+            "attr": "25",
+            "disp": "10",
+            "drop": "15"
+          }
+        },
+        "baseline": "",
+        "target": "Rata-rata Rp 250.000 per bulan",
+        "realisasi": "",
+        "status": "proyeksi",
+        "tocTo": [
+          "hscmqqtrdv"
+        ],
+        "dwAlasan": "CONTOH: dari kuesioner, 8 dari 40 ibu (20%) sudah memilah dan menjual sampah sebelum program.",
+        "attrAlasan": "CONTOH: ada program bank sampah pemda di kecamatan; peserta menilai kontribusinya sekitar 25%.",
+        "dispAlasan": "CONTOH: pengepul lama kehilangan sebagian pasokan, sekitar 10% (wawancara 3 pengepul).",
+        "dropAlasan": "CONTOH: keaktifan setor turun sekitar 15% di tahun kedua (data setoran).",
+        "collapsed": false
+      },
+      {
+        "id": "2t9zpytrdu",
+        "stakeholderId": "p2f13vtrdu",
+        "siteId": "vtus9etrdu",
+        "aspek": "sosial",
+        "output": "",
+        "outcome": "Meningkatnya keterampilan memilah dan mengolah sampah",
+        "indikator": "Peningkatan skor keterampilan (pre-post test)",
+        "sumberData": "",
+        "negatif": false,
+        "kualitatif": false,
+        "metode": "training",
+        "proxyUraian": "",
+        "deskripsi": "Training cost equivalent – kursus pengolahan sampah setara — CONTOH: biaya kursus setara Rp 750.000 per orang × 40% rata-rata peningkatan skor × 25 peserta.",
+        "proxySumber": "CONTOH: tautan harga kursus pembanding; kuesioner pre-post (n = 25); data: CONTOH: kuesioner pre-post",
+        "years": {
+          "2024": {
+            "nilai": "750.000 × 40% × 25",
+            "dw": "15",
+            "attr": "0",
+            "disp": "0",
+            "drop": "0"
+          },
+          "2025": {
+            "nilai": "750.000 × 40% × 25",
+            "dw": "15",
+            "attr": "0",
+            "disp": "0",
+            "drop": "10"
+          }
+        },
+        "baseline": "",
+        "target": "Skor keterampilan naik 40%",
+        "realisasi": "",
+        "status": "proyeksi",
+        "tocTo": [
+          "hscmqqtrdv"
+        ],
+        "dwAlasan": "CONTOH: 15% peserta sudah pernah ikut pelatihan sejenis.",
+        "attrAlasan": "CONTOH: tidak ada pelatihan lain pada periode yang sama.",
+        "dispAlasan": "CONTOH: tidak ada pihak yang tergeser.",
+        "dropAlasan": "CONTOH: keterampilan memudar sekitar 10% per tahun tanpa pelatihan lanjutan.",
+        "collapsed": false
+      },
+      {
+        "id": "0lmj13trdu",
+        "stakeholderId": "zmhbmmtrdu",
+        "siteId": "",
+        "aspek": "lingkungan",
+        "output": "",
+        "outcome": "Berkurangnya sampah yang dibuang ke TPA dan sungai",
+        "indikator": "Ton sampah terpilah dan terjual per tahun",
+        "sumberData": "",
+        "negatif": false,
+        "kualitatif": false,
+        "metode": "avoided",
+        "proxyUraian": "",
+        "deskripsi": "Avoided cost – biaya angkut dan pengolahan sampah per ton — CONTOH: 18 ton sampah per tahun × Rp 150.000 biaya angkut per ton yang tidak lagi ditanggung desa.",
+        "proxySumber": "CONTOH: data biaya angkut DLH kabupaten; data: CONTOH: catatan timbangan bank sampah",
+        "years": {
+          "2024": {
+            "nilai": "18 × 150.000",
+            "dw": "25",
+            "attr": "25",
+            "disp": "0",
+            "drop": "0"
+          },
+          "2025": {
+            "nilai": "18 × 150.000",
+            "dw": "25",
+            "attr": "25",
+            "disp": "0",
+            "drop": "0"
+          }
+        },
+        "baseline": "",
+        "target": "18 ton sampah per tahun terpilah",
+        "realisasi": "",
+        "status": "proyeksi",
+        "tocTo": [
+          "t3y5yqtrdv"
+        ],
+        "dwAlasan": "CONTOH: sebagian sampah sudah dipilah sebelum program (25%).",
+        "attrAlasan": "CONTOH: program pemda ikut berkontribusi sekitar 25%.",
+        "dispAlasan": "CONTOH: tidak ada.",
+        "dropAlasan": "CONTOH: volume tetap selama periode (catatan timbangan).",
+        "collapsed": false
+      },
+      {
+        "id": "lkwsp9trdu",
+        "stakeholderId": "p2f13vtrdu",
+        "siteId": "",
+        "aspek": "wellbeing",
+        "output": "",
+        "outcome": "Bertambahnya beban waktu ibu untuk memilah sampah",
+        "indikator": "Jam per bulan untuk memilah",
+        "sumberData": "",
+        "negatif": true,
+        "kualitatif": false,
+        "metode": "opportunity",
+        "proxyUraian": "",
+        "deskripsi": "Opportunity cost – nilai waktu — CONTOH: 40 ibu × 2 jam per bulan × 12 bulan × Rp 12.500 per jam (UMK ÷ jam kerja).",
+        "proxySumber": "CONTOH: kuesioner; UMK kabupaten",
+        "years": {
+          "2024": {
+            "nilai": "40 × 2 × 12 × 12.500",
+            "dw": "0",
+            "attr": "0",
+            "disp": "0",
+            "drop": "0"
+          },
+          "2025": {
+            "nilai": "40 × 2 × 11 × 12.500",
+            "dw": "0",
+            "attr": "0",
+            "disp": "0",
+            "drop": "0"
+          }
+        },
+        "baseline": "",
+        "target": "",
+        "realisasi": "",
+        "status": "proyeksi",
+        "tocTo": [],
+        "dwAlasan": "CONTOH: tidak ada.",
+        "attrAlasan": "CONTOH: tidak ada.",
+        "dispAlasan": "CONTOH: tidak ada.",
+        "dropAlasan": "CONTOH: tidak ada.",
+        "collapsed": false
+      },
+      {
+        "id": "nyltentrdu",
+        "stakeholderId": "zmhbmmtrdu",
+        "siteId": "",
+        "aspek": "sosial",
+        "output": "",
+        "outcome": "Meningkatnya koordinasi desa dalam pengelolaan sampah",
+        "indikator": "Peraturan desa tentang sampah disusun",
+        "sumberData": "",
+        "negatif": false,
+        "kualitatif": true,
+        "metode": "",
+        "proxyUraian": "",
+        "deskripsi": "CONTOH: dicatat kualitatif karena belum ada proxy yang kuat.",
+        "proxySumber": "CONTOH: wawancara kepala desa",
+        "years": {},
+        "baseline": "",
+        "target": "",
+        "realisasi": "",
+        "status": "proyeksi",
+        "tocTo": [
+          "t3y5yqtrdv"
+        ],
+        "dwAlasan": "",
+        "attrAlasan": "",
+        "dispAlasan": "",
+        "dropAlasan": "",
+        "collapsed": false
+      },
+      {
+        "id": "9kckyrtrdu",
+        "stakeholderId": "nrkecztrdu",
+        "siteId": "",
+        "aspek": "sosial",
+        "output": "",
+        "outcome": "Meningkatnya reputasi perusahaan dari publikasi program",
+        "indikator": "Jumlah dan nilai pemberitaan",
+        "sumberData": "",
+        "negatif": false,
+        "kualitatif": false,
+        "metode": "pr",
+        "proxyUraian": "",
+        "deskripsi": "PR value – nilai setara iklan — CONTOH: 3 artikel × Rp 5.000.000 nilai setara iklan per artikel.",
+        "proxySumber": "CONTOH: laporan monitoring media tim komunikasi; data: CONTOH: monitoring media",
+        "years": {
+          "2025": {
+            "nilai": "3 × 5.000.000",
+            "dw": "0",
+            "attr": "0",
+            "disp": "0",
+            "drop": "0"
+          }
+        },
+        "baseline": "",
+        "target": "",
+        "realisasi": "",
+        "status": "proyeksi",
+        "tocTo": [],
+        "dwAlasan": "CONTOH: tidak ada.",
+        "attrAlasan": "CONTOH: tidak ada.",
+        "dispAlasan": "CONTOH: tidak ada.",
+        "dropAlasan": "CONTOH: tidak ada.",
+        "collapsed": false
+      }
+    ],
+    "toc": {
+      "masalah": "CONTOH: sampah rumah tangga dibuang/dibakar, ibu rumah tangga minim sumber penghasilan tambahan.",
+      "sasaran": "CONTOH: 40 ibu rumah tangga di 2 desa",
+      "asumsi": "CONTOH: harga jual sampah stabil; pengepul tetap mau membeli; ibu punya waktu memilah.",
+      "risiko": "CONTOH: harga sampah anjlok → kerja sama dengan 2 pengepul/offtaker dan olah sampah organik jadi kompos.",
+      "bukti": "CONTOH: kuesioner pre-post 40 ibu; program serupa di desa tetangga masih berjalan setelah 3 tahun.",
+      "items": [
+        {
+          "id": "nzw73ttrdv",
+          "col": "input",
+          "text": "Dana Rp 71 juta (2024)",
+          "to": [],
+          "indikator": ""
+        },
+        {
+          "id": "u2aua3trdv",
+          "col": "input",
+          "text": "Pendampingan lanjutan Rp 17,5 juta (2025)",
+          "to": [],
+          "indikator": ""
+        },
+        {
+          "id": "r1gs9otrdv",
+          "col": "kegiatan",
+          "text": "Pelatihan pemilahan sampah",
+          "to": [
+            "1mmwe6trdv"
+          ],
+          "indikator": ""
+        },
+        {
+          "id": "5zvrnatrdv",
+          "col": "kegiatan",
+          "text": "Pengadaan alat bank sampah",
+          "to": [
+            "dxexdvtrdv"
+          ],
+          "indikator": ""
+        },
+        {
+          "id": "j95pmvtrdv",
+          "col": "kegiatan",
+          "text": "Pendampingan",
+          "to": [
+            "dxexdvtrdv",
+            "1mmwe6trdv"
+          ],
+          "indikator": ""
+        },
+        {
+          "id": "1mmwe6trdv",
+          "col": "output",
+          "text": "40 ibu dilatih",
+          "to": [
+            "nxu4a2trdv",
+            "ihrn1etrdv"
+          ],
+          "indikator": ""
+        },
+        {
+          "id": "dxexdvtrdv",
+          "col": "output",
+          "text": "2 bank sampah beroperasi",
+          "to": [
+            "ihrn1etrdv"
+          ],
+          "indikator": ""
+        },
+        {
+          "id": "nxu4a2trdv",
+          "col": "outcomePendek",
+          "text": "Ibu paham cara memilah sampah",
+          "to": [
+            "2t9zpytrdu",
+            "0lmj13trdu"
+          ],
+          "indikator": ""
+        },
+        {
+          "id": "ihrn1etrdv",
+          "col": "outcomePendek",
+          "text": "Ibu tahu harga jual tiap jenis sampah",
+          "to": [
+            "9ag10ltrdu",
+            "2r1ls2trdu"
+          ],
+          "indikator": ""
+        },
+        {
+          "id": "hscmqqtrdv",
+          "col": "impact",
+          "text": "Kesejahteraan keluarga meningkat",
+          "to": [],
+          "indikator": ""
+        },
+        {
+          "id": "t3y5yqtrdv",
+          "col": "impact",
+          "text": "Lingkungan desa lebih bersih",
+          "to": [],
+          "indikator": ""
+        }
+      ]
+    },
+    "review": {
+      "nama": "CONTOH: Sari (M&E)",
+      "tanggal": "12 Mei 2026",
+      "revisi": "Revisi 1",
+      "temuan": "CONTOH: proxy outcome 4 perlu data biaya angkut terbaru dari DLH.",
+      "keputusan": "CONTOH: program dilanjutkan 2026 dengan pendampingan tambahan di Desa Mekarsari."
+    },
+    "display": {
+      "hidden": {
+        "usulan": {
+          "sens": true,
+          "checklist": true
+        },
+        "evaluasi": {}
+      },
+      "report": {
+        "cerita": true,
+        "hasil": true,
+        "outcomes": true,
+        "banding": true,
+        "grafik": true,
+        "lokasi": true,
+        "rincian": false,
+        "anggaran": true,
+        "stakeholder": false,
+        "toc": true,
+        "selaras": true,
+        "bisnis": true,
+        "keberlanjutan": true,
+        "sens": false,
+        "metode": true,
+        "review": false,
+        "kelengkapan": false
+      },
+      "untuk": "CONTOH: calon mitra CSR"
+    },
+    "usulan": null,
+    "regulasi": [
+      {
+        "id": "1jv0vztrdu",
+        "nama": "UU No. 40 Tahun 2007 tentang Perseroan Terbatas (Pasal 74, TJSL)",
+        "sifat": "wajib",
+        "pasal": "Pasal 74",
+        "kaitan": "CONTOH: program dianggarkan sebagai pelaksanaan tanggung jawab sosial dan lingkungan perseroan.",
+        "bukti": "CONTOH: RKAP dan laporan tahunan"
+      },
+      {
+        "id": "fwwc5gtrdu",
+        "nama": "UU No. 18 Tahun 2008 tentang Pengelolaan Sampah",
+        "sifat": "dukung",
+        "pasal": "CONTOH: ketentuan pengurangan sampah",
+        "kaitan": "CONTOH: bank sampah mendorong pemilahan dan daur ulang di sumber.",
+        "bukti": "CONTOH: catatan setoran (kg per jenis)"
+      }
+    ],
+    "sdgs": [
+      {
+        "id": "417dnatrdu",
+        "goal": "12",
+        "peran": "utama",
+        "target": "12.5 – Mengurangi timbulan sampah (cegah, kurangi, daur ulang, guna ulang)",
+        "outcomeId": "0lmj13trdu",
+        "kontribusi": "CONTOH: 18 ton sampah per tahun terpilah dan terjual lewat bank sampah."
+      },
+      {
+        "id": "ay6bc9trdu",
+        "goal": "8",
+        "peran": "pendukung",
+        "target": "8.3 – Kewirausahaan dan UMKM, termasuk akses layanan keuangan",
+        "outcomeId": "9ag10ltrdu",
+        "kontribusi": "CONTOH: 40 ibu mendapat penghasilan tambahan Rp 250.000–300.000 per bulan."
+      }
+    ],
+    "units": [
+      {
+        "id": "7htrp0trdu",
+        "nama": "CONTOH: Kantor cabang terdekat",
+        "jenis": "cabang",
+        "peran": "Membuka rekening tabungan untuk nasabah bank sampah",
+        "manfaat": "Nasabah baru dari warga desa",
+        "csv": "1",
+        "indikator": "Jumlah rekening baru dari peserta",
+        "pic": "",
+        "status": "diskusi",
+        "outcomeId": "",
+        "mekanisme": "",
+        "statusBukti": "potensi",
+        "bukti": ""
+      },
+      {
+        "id": "lbq3cmtrdv",
+        "nama": "CONTOH: Tim komunikasi",
+        "jenis": "komunikasi",
+        "peran": "Publikasi program",
+        "manfaat": "PR value (dihitung sebagai outcome pemrakarsa)",
+        "csv": "",
+        "indikator": "Jumlah dan nilai pemberitaan",
+        "pic": "",
+        "status": "aktif",
+        "outcomeId": "",
+        "mekanisme": "",
+        "statusBukti": "potensi",
+        "bukti": ""
+      }
+    ],
+    "csvCatatan": "CONTOH: Program menyelesaikan masalah sampah dan penghasilan ibu rumah tangga, sekaligus membuka jalan bagi warga untuk punya rekening bank.",
+    "checklist": [
+      {
+        "done": false,
+        "bukti": ""
+      },
+      {
+        "done": false,
+        "bukti": ""
+      },
+      {
+        "done": false,
+        "bukti": ""
+      },
+      {
+        "done": false,
+        "bukti": ""
+      },
+      {
+        "done": false,
+        "bukti": ""
+      },
+      {
+        "done": false,
+        "bukti": ""
+      },
+      {
+        "done": false,
+        "bukti": ""
+      },
+      {
+        "done": false,
+        "bukti": ""
+      }
+    ],
+    "sens": {
+      "dwPP": "10",
+      "attrPP": "10",
+      "dispPP": "10",
+      "dropPP": "10",
+      "proxyPct": "25",
+      "drLow": "0",
+      "drHigh": "10"
+    },
+    "created": "2026-11-26T02:32:58.338Z",
+    "updated": "2026-11-26T02:32:58.701Z"
+  }
+}
